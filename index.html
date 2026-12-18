@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rivergarden Primary School
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" >
+
+  </title>
+
+  <style>
+    :root {
+      --school-green: #83c51e;
+      --school-blue: #00588e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden; /* Removes browser scrolling */
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      background: #f2f7fc;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .hero {
+      position: relative;
+      width: min(72vw, 620px);
+      height: min(76vh, 650px);
+      min-height: 500px;
+      overflow: visible;
+      border-radius: 90px;
+      background-image:
+        linear-gradient(
+          rgba(0, 82, 140, 0.80),
+          rgba(0, 54, 105, 0.60)
+        ),
+        url("q.jpg");
+      background-size: cover;
+      background-position: center;
+      box-shadow: none;
+    }
+
+    .logo {
+      position: absolute;
+      z-index: 2;
+      top: clamp(-78px, -8vw, -58px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: clamp(160px, 18vw, 210px);
+      height: clamp(160px, 18vw, 210px);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 8px solid var(--school-green);
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    /*
+      Replace TY.jpg with logo.png once you crop/save
+      the actual school logo as a separate image.
+    */
+    .logo img {
+      width: 90%;
+      height: 90%;
+      object-fit: contain;
+    }
+
+    .content {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 105px 20px 28px;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .welcome {
+      margin-bottom: 20px;
+      font-size: clamp(27px, 3.5vw, 40px);
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .school-name {
+      font-size: clamp(39px, 5.2vw, 55px);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -1.5px;
+    }
+
+    .school-level {
+      margin-top: 17px;
+      font-size: clamp(29px, 4vw, 40px);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: clamp(210px, 25vw, 270px);
+      min-height: 75px;
+      margin-top: clamp(45px, 7vh, 68px);
+      padding: 15px 23px;
+      background: var(--school-green);
+      color: #ffffff;
+      font-size: clamp(20px, 2.5vw, 27px);
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      border-radius: 50px;
+    }
+
+    .cta:hover {
+      background: #72af18;
+      transform: translateY(-3px);
+    }
+
+    /* Small phones */
+    @media (max-width: 600px) {
+      .hero {
+        width: 86vw;
+        height: 70vh;
+        min-height: 465px;
+        border-radius: 62px;
+      }
+
+      .logo {
+        top: -62px;
+        width: 155px;
+        height: 155px;
+        border-width: 6px;
+      }
+
+      .content {
+        padding-top: 82px;
+      }
+
+      .welcome {
+        margin-bottom: 14px;
+      }
+
+      .school-level {
+        margin-top: 13px;
+      }
+
+      .cta {
+        min-height: 66px;
+        margin-top: 43px;
+      }
+    }
+
+    /* Very short screens */
+    @media (max-height: 620px) {
+      .hero {
+        height: 72vh;
+        min-height: 410px;
+      }
+
+      .logo {
+        width: 135px;
+        height: 135px;
+        top: -51px;
+      }
+
+      .content {
+        padding-top: 70px;
+      }
+
+      .cta {
+        min-height: 56px;
+        margin-top: 32px;
+        padding: 15px 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <section class="hero">
+    <div class="logo">
+      <!-- Change TY.jpg to logo.png after saving the logo separately -->
+      <img src="a.jpg" alt="Rivergarden Primary School logo">
+    </div>
+
+    <div class="content">
+      <p class="welcome">Welcome to</p>
+
+      <h1 class="school-name">RIVERGARDEN</h1>
+
+      <h2 class="school-level">PRIMARY SCHOOL</h2>
+
+      <a class="cta" href="load.html">CLICK HERE</a>
+    </div>
+  </section>
+</body>
+</html>

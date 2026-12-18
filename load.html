@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rivergarden Primary School</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;1,500&display=swap"
+        rel="stylesheet"
+    />
+
+    <!-- Font Awesome 6 -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+
+    <style>
+        :root {
+            --navy: #00558c;
+            --blue: #2585bd;
+            --blue-mid: #1e74ae;
+            --green: #7bcb1f;
+            --green-dark: #5da31d;
+            --white: #ffffff;
+            --ink: #0e3a5c;
+            --gray-light: #f0f4f8;
+            --shadow: 0 20px 60px rgba(0, 85, 140, 0.25);
+            --radius: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            font-family: "Nunito Sans", sans-serif;
+            background: var(--white);
+            overflow: hidden;
+        }
+
+        /* =========================
+           PRELOADER
+        ========================== */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            background: #ffffff;
+            transition: opacity 0.9s ease, visibility 0.9s ease;
+            will-change: opacity, visibility;
+        }
+
+        #preloader.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loader-ring-wrap {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loader-ring-wrap svg {
+            width: 200px;
+            height: 200px;
+            transform: rotate(-90deg);
+            filter: drop-shadow(0 8px 24px rgba(37, 133, 189, 0.25));
+        }
+
+        .track {
+            fill: none;
+            stroke: #dce8f0;
+            stroke-width: 22;
+        }
+
+        /* Solid blue loading ring */
+        .progress {
+            fill: none;
+            stroke: var(--blue);
+            stroke-width: 22;
+            stroke-linecap: round;
+            stroke-dasharray: 502.4;
+            stroke-dashoffset: 502.4;
+            transition: stroke-dashoffset 0.08s linear;
+        }
+
+        .percentage {
+            position: absolute;
+            z-index: 2;
+            color: var(--navy);
+            font-family: "Poppins", sans-serif;
+            font-size: 2.6rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .percentage small {
+            color: var(--blue);
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .loading-text {
+            min-width: 12ch;
+            margin-top: 28px;
+            color: var(--blue);
+            font-family: "Poppins", sans-serif;
+            font-size: 1.2rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-align: center;
+        }
+
+        .loading-text .dot {
+            display: inline-block;
+            animation: dotPulse 1.4s infinite ease-in-out both;
+        }
+
+        .loading-text .dot:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .loading-text .dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .loading-text .dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes dotPulse {
+            0%,
+            80%,
+            100% {
+                opacity: 0.3;
+                transform: scale(0.6);
+            }
+
+            40% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        /* =========================
+           LOGIN PAGE
+        ========================== */
+        #loginPage {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 20px;
+            background: #f0f2f5;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.8s ease 0.2s, visibility 0.8s ease 0.2s;
+        }
+
+        #loginPage.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 48px 44px 40px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow), 0 0 0 1px rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            opacity: 0;
+            transform: translateY(30px) scale(0.96);
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+        }
+
+        #loginPage.visible .login-card {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .login-logo {
+            display: block;
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 12px;
+            padding: 6px;
+            object-fit: contain;
+            background: var(--white);
+            border-radius: 50%;
+            box-shadow: 0 4px 20px rgba(0, 85, 140, 0.12);
+        }
+
+        .login-title {
+            margin-bottom: 4px;
+            color: var(--navy);
+            font-family: "Poppins", sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .login-sub {
+            margin-bottom: 28px;
+            color: var(--blue);
+            font-size: 0.95rem;
+            font-weight: 400;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group .icon {
+            position: absolute;
+            top: 50%;
+            left: 16px;
+            width: 20px;
+            color: var(--blue);
+            font-size: 1.1rem;
+            text-align: center;
+            transform: translateY(-50%);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 16px 18px 16px 50px;
+            color: var(--ink);
+            font-family: "Nunito Sans", sans-serif;
+            font-size: 1rem;
+            outline: none;
+            background: var(--white);
+            border: 2px solid #e2ecf3;
+            border-radius: 14px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .input-group input:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 4px rgba(37, 133, 189, 0.12);
+        }
+
+        .input-group input::placeholder {
+            color: #a0b8cc;
+        }
+
+        .toggle-pw {
+            position: absolute;
+            top: 50%;
+            right: 16px;
+            padding: 4px;
+            color: #a0b8cc;
+            font-size: 1rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            transform: translateY(-50%);
+            transition: color 0.3s ease;
+        }
+
+        .toggle-pw:hover {
+            color: var(--blue);
+        }
+
+        .login-error {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 16px;
+            padding: 10px 14px;
+            color: #e74c3c;
+            font-size: 0.9rem;
+            background: #fef0ef;
+            border: 1px solid #f5c6cb;
+            border-radius: 10px;
+        }
+
+        .login-error.show {
+            display: flex;
+        }
+
+        .login-btn {
+            width: 100%;
+            margin-top: 6px;
+            padding: 16px;
+            color: var(--white);
+            font-family: "Poppins", sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--blue-mid), var(--navy));
+            border: none;
+            border-radius: 14px;
+            box-shadow: 0 8px 24px rgba(0, 85, 140, 0.3);
+            transition: transform 0.25s ease, box-shadow 0.3s ease;
+        }
+
+        .login-btn:hover {
+            background: var(--green);
+            box-shadow: 0 12px 32px rgba(0, 85, 140, 0.4);
+            transform: translateY(-2px) scale(1.02);
+            
+        }
+
+        .login-btn:active {
+            transform: scale(0.97);
+        }
+
+        .login-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.65;
+            transform: none;
+        }
+
+        .login-footer {
+            margin-top: 20px;
+            color: #90a8be;
+            font-size: 0.85rem;
+        }
+
+        .login-footer span {
+            color: var(--blue);
+            font-weight: 600;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+        @media (max-width: 560px) {
+            .login-card {
+                padding: 32px 24px 28px;
+            }
+
+            .login-logo {
+                width: 80px;
+                height: 80px;
+            }
+
+            .login-title {
+                font-size: 1.25rem;
+            }
+
+            .loader-ring-wrap,
+            .loader-ring-wrap svg {
+                width: 160px;
+                height: 160px;
+            }
+
+            .percentage {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .login-card {
+                padding: 24px 16px 20px;
+            }
+
+            .input-group input {
+                padding: 14px 14px 14px 44px;
+                font-size: 0.95rem;
+            }
+
+            .login-btn {
+                padding: 14px;
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="loader-ring-wrap">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+                <circle class="track" cx="100" cy="100" r="80"></circle>
+                <circle
+                    class="progress"
+                    id="progressRing"
+                    cx="100"
+                    cy="100"
+                    r="80"
+                ></circle>
+            </svg>
+
+            <div class="percentage" id="percentText">
+                0<small>%</small>
+            </div>
+        </div>
+
+        <div class="loading-text" id="loadingText">
+            Loading<span class="dot">.</span><span class="dot">.</span><span class="dot">.</span>
+        </div>
+    </div>
+
+    <!-- LOGIN PAGE -->
+    <div id="loginPage">
+        <div class="login-card">
+            <img
+                src="a.jpg"
+                alt="Rivergarden Primary School logo"
+                class="login-logo"
+            />
+
+            <h2 class="login-title">Welcome Back</h2>
+            <p class="login-sub">Sign in to continue</p>
+
+            <div class="login-error" id="loginError">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="errorText">Invalid username or password</span>
+            </div>
+
+            <div class="input-group">
+                <i class="fas fa-user icon"></i>
+                <input
+                    type="text"
+                    id="usernameInput"
+                    placeholder="Username"
+                    autocomplete="username"
+                />
+            </div>
+
+            <div class="input-group">
+                <i class="fas fa-lock icon"></i>
+
+                <input
+                    type="password"
+                    id="passwordInput"
+                    placeholder="Password"
+                    autocomplete="current-password"
+                />
+
+                <button
+                    type="button"
+                    class="toggle-pw"
+                    id="togglePw"
+                    aria-label="Show or hide password"
+                >
+                    <i class="fas fa-eye"></i>
+                </button>
+            </div>
+
+            <button class="login-btn" id="loginBtn">
+                Sign In
+                <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+            </button>
+
+            <div class="login-footer">
+                <span>Rivergarden</span> &bull; Primary School
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            const preloader = document.getElementById("preloader");
+            const progressRing = document.getElementById("progressRing");
+            const percentText = document.getElementById("percentText");
+            const loadingText = document.getElementById("loadingText");
+
+            const loginPage = document.getElementById("loginPage");
+            const usernameInput = document.getElementById("usernameInput");
+            const passwordInput = document.getElementById("passwordInput");
+            const loginBtn = document.getElementById("loginBtn");
+            const loginError = document.getElementById("loginError");
+            const errorText = document.getElementById("errorText");
+            const togglePw = document.getElementById("togglePw");
+
+            const CIRCUMFERENCE = 502.4;
+            const DURATION = 500;
+
+            let startTime = null;
+            let lastWholePercent = -1;
+            let isFinished = false;
+
+            function easeInOutCubic(t) {
+                return t < 0.5
+                    ? 4 * t * t * t
+                    : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            }
+
+            function animatePreloader(timestamp) {
+                if (isFinished) return;
+
+                if (!startTime) {
+                    startTime = timestamp;
+                }
+
+                const elapsed = timestamp - startTime;
+                const rawProgress = Math.min(elapsed / DURATION, 1);
+                const easedProgress = easeInOutCubic(rawProgress);
+                const percent = Math.round(easedProgress * 100);
+
+                if (percent !== lastWholePercent) {
+                    percentText.innerHTML = percent + "<small>%</small>";
+                    lastWholePercent = percent;
+                }
+
+                progressRing.style.strokeDashoffset =
+                    CIRCUMFERENCE * (1 - easedProgress);
+
+                if (rawProgress < 1) {
+                    requestAnimationFrame(animatePreloader);
+                } else {
+                    percentText.innerHTML = "100<small>%</small>";
+                    progressRing.style.strokeDashoffset = 0;
+                    isFinished = true;
+                    finishPreloader();
+                }
+            }
+
+            function finishPreloader() {
+                loadingText.innerHTML =
+                    'Ready! <i class="fas fa-check-circle" style="color:#2585BD; margin-left:6px;"></i>';
+
+                setTimeout(function () {
+                    preloader.classList.add("hide");
+
+                    setTimeout(function () {
+                        loginPage.classList.add("visible");
+
+                        setTimeout(function () {
+                            usernameInput.focus();
+                        }, 400);
+                    }, 300);
+                }, 500);
+            }
+
+            requestAnimationFrame(animatePreloader);
+
+            togglePw.addEventListener("click", function () {
+                const passwordIsHidden =
+                    passwordInput.getAttribute("type") === "password";
+
+                passwordInput.setAttribute(
+                    "type",
+                    passwordIsHidden ? "text" : "password"
+                );
+
+                this.querySelector("i").className = passwordIsHidden
+                    ? "fas fa-eye-slash"
+                    : "fas fa-eye";
+            });
+
+            const VALID_USERNAME = "RIVERGARDEN";
+            const VALID_PASSWORD = "Pa&&Word";
+
+            function showError(message) {
+                errorText.textContent = message;
+                loginError.classList.add("show");
+            }
+
+            function hideError() {
+                loginError.classList.remove("show");
+            }
+
+            function handleLogin() {
+                const username = usernameInput.value.trim();
+                const password = passwordInput.value;
+
+                hideError();
+
+                if (!username || !password) {
+                    showError("Please fill in both fields.");
+                    return;
+                }
+
+                if (username !== VALID_USERNAME) {
+                    showError("Invalid username. Please try again.");
+                    usernameInput.focus();
+                    usernameInput.select();
+                    return;
+                }
+
+                if (password !== VALID_PASSWORD) {
+                    showError("Invalid password. Please try again.");
+                    passwordInput.focus();
+                    passwordInput.select();
+                    return;
+                }
+
+                loginBtn.disabled = true;
+                loginBtn.innerHTML =
+                    '<i class="fas fa-spinner fa-spin"></i> Signing in...';
+
+                setTimeout(function () {
+                    window.location.href = "dash.html";
+                }, 800);
+            }
+
+            loginBtn.addEventListener("click", handleLogin);
+
+            usernameInput.addEventListener("keydown", function (event) {
+                if (event.key === "Enter") {
+                    event.preventDefault();
+
+                    if (usernameInput.value.trim()) {
+                        passwordInput.focus();
+                    } else {
+                        handleLogin();
+                    }
+                }
+            });
+
+            passwordInput.addEventListener("keydown", function (event) {
+                if (event.key === "Enter") {
+                    event.preventDefault();
+                    handleLogin();
+                }
+            });
+
+            usernameInput.addEventListener("input", hideError);
+            passwordInput.addEventListener("input", hideError);
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") {
+                    hideError();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
